@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$Unity,
-    [ValidateSet('Fresh', 'Existing', 'Partial', 'Conflict', 'Direct', 'Disk')][string]$Scenario = 'Fresh',
+    [ValidateSet('Fresh', 'Existing', 'Partial', 'Conflict', 'Direct', 'Disk', 'Optional')][string]$Scenario = 'Fresh',
     [string]$Repository,
     [string]$Revision
 )
@@ -16,6 +16,7 @@ Copy-Item "$PSScriptRoot/Package/PackageValidation.cs" "$project/Assets/Editor"
 
 $names = @('com.cysharp.unitask','jp.hadashikick.vcontainer','com.icelune.modu.protobuf','com.icelune.modu.unsafe','com.icelune.modu')
 $installer = 'com.icelune.modu.installer'
+if ($Scenario -eq 'Optional') { $names += @('com.cysharp.r3', 'com.cysharp.zlinq', 'com.code-philosophy.luban') }
 if (!$Repository) {
     $repo = Join-Path $work 'Fixture.git'
     New-Item -ItemType Directory "$repo/Packages" | Out-Null
@@ -75,6 +76,11 @@ function Invoke-ModuCheck([string]$Method, [string]$Marker) {
     Write-Host "PASS $Method"
 }
 
+if ($Scenario -eq 'Optional') {
+    Invoke-ModuCheck 'Modu.Installer.InstallerValidation.Optional' ''
+    Invoke-ModuCheck 'Modu.Installer.InstallerValidation.VerifyOptional' 'INSTALLER_OPTIONAL_PASS'
+    return
+}
 if ($Scenario -eq 'Conflict') {
     $before = (Get-FileHash "$project/Packages/manifest.json").Hash
     Invoke-ModuCheck 'Modu.Installer.InstallerValidation.VerifyConflict' 'INSTALLER_CONFLICT_PASS'

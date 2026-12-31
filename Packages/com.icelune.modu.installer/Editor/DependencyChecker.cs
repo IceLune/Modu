@@ -24,30 +24,85 @@ namespace Modu.Installer
         private readonly HashSet<string> _assemblies = new(CompilationPipeline.GetAssemblies(AssembliesType.Player)
             .Select(assembly => assembly.name));
 
+        internal readonly List<PackageEntry> Entries = PackageEntry.Create();
+
         internal DependencyChecker()
         {
-            var core = Find(CORE);
-            if (core != null && Directory.Exists(Path.Combine(core.resolvedPath, "ThirdParty/com.cysharp.unitask")))
+            foreach (var entry in Entries)
             {
-                Conflicts.Add("当前 Modu 包内置了依赖。请先按安装说明迁移，避免重复导入。");
+                var count = Conflicts.Count;
+                var package = Find(entry.Id);
+                if (entry.Optional)
+                    CheckOptional(entry, package);
+                else if (entry.Id == CORE)
+                {
+                    if (package != null && Directory.Exists(Path.Combine(package.resolvedPath, "ThirdParty/com.cysharp.unitask")))
+                        Conflicts.Add("当前 Modu 内置了旧依赖，请先迁移。");
+                    else if (package == null && HasCoreSources())
+                        Conflicts.Add("已有独立的 Modu 程序集，请先确认来源。");
+                    else if (package != null)
+                        entry.Location = package.resolvedPath;
+                }
+                else
+                {
+                    var type = entry.Id switch
+                    {
+                        PackageEntry.TASK => "Cysharp.Threading.Tasks.UniTask",
+                        PackageEntry.CONTAINER => "VContainer.IContainerBuilder",
+                        PackageEntry.PROTOBUF => "Google.Protobuf.IMessage",
+                        _ => null
+                    };
+                    Check(entry, type, entry.Id == PackageEntry.PROTOBUF || entry.Id == PackageEntry.UNSAFE);
+                }
+
+                if (Conflicts.Count > count)
+                    entry.Conflict = Conflicts[count];
+                if (entry.Id == CORE || entry.Optional)
+                    entry.Version = package?.version ?? entry.Version;
+                if (!entry.Optional && entry.Available)
+                    Missing.Add(entry.Id);
+                Details.Add($"{entry.Name} {entry.Version}  {entry.Conflict ?? entry.Location ?? "未安装"}");
+            }
+        }
+
+        private void CheckOptional(PackageEntry entry, PackageInfo package)
+        {
+            if (package != null || _assemblies.Contains(entry.Assembly))
+            {
+                entry.Location = package?.resolvedPath ?? "项目程序集";
+                entry.Version = package?.version ?? "未知";
                 return;
             }
 
-            Check("com.cysharp.unitask", "UniTask", "2.5.0", "Cysharp.Threading.Tasks.UniTask");
-            Check("jp.hadashikick.vcontainer", "VContainer", "1.20.0", "VContainer.IContainerBuilder");
-            Check(CORE + ".protobuf", "Google.Protobuf", "3.37.1", "Google.Protobuf.IMessage", true);
-            Check(CORE + ".unsafe", "System.Runtime.CompilerServices.Unsafe", "6.0.0", null, true);
-            Details.Add($"R3（可选，{(Find("com.cysharp.r3") == null ? "未安装" : "已安装")}）");
-            Details.Add($"YooAsset（可选，{(Find("com.tuyoogame.yooasset") == null ? "未安装" : "已安装")}）");
+            var binaries = entry.Id == PackageEntry.R3
+                ? new[] { "R3", "Microsoft.Bcl.AsyncInterfaces", "Microsoft.Bcl.TimeProvider",
+                    "System.Threading.Channels", "System.ComponentModel.Annotations" }
+                : new[] { entry.Name, entry.Assembly };
+            var duplicate = _plugins.FirstOrDefault(plugin =>
+                binaries.Contains(Path.GetFileNameWithoutExtension(plugin.assetPath), StringComparer.OrdinalIgnoreCase));
+            if (duplicate != null)
+                entry.Conflict = $"已存在 {duplicate.assetPath}，请先确认是否重复。";
+        }
 
-            if (core != null)
-                Details.Add($"Modu  {core.version}（已安装）");
-            else if (HasCoreSources())
-                Conflicts.Add("发现独立的 Modu 程序集，请先确认来源，避免重复安装。");
-            else
+        internal List<PackageEntry> Resolve(IEnumerable<string> selected)
+        {
+            var result = new List<PackageEntry>();
+            var visited = new HashSet<string>();
+            foreach (var id in selected)
+                Include(id);
+            return result;
+
+            void Include(string id)
             {
-                Missing.Add(CORE);
-                Details.Add("Modu（待安装）");
+                if (!visited.Add(id))
+                    return;
+                var entry = Entries.First(item => item.Id == id);
+                if (entry.Conflict != null)
+                    throw new InvalidOperationException(entry.Conflict);
+                foreach (var dependency in entry.Requires)
+                    Include(dependency);
+                if (!entry.Installed)
+                    result.Add(entry);
             }
         }
 
@@ -58,9 +113,10 @@ namespace Modu.Installer
             "Modu.Audio", "Modu.Debug", "Modu.Flow", "Modu.Save", "Modu.Scene", "Modu.UI"
         });
 
-        private void Check(string id, string name, string baseline, string type, bool binary = false)
+        private void Check(PackageEntry entry, string type, bool binary)
         {
-            var package = Find(id);
+            var name = entry.Name;
+            var package = Find(entry.Id);
             var files = _plugins.Where(plugin =>
                 string.Equals(Path.GetFileName(plugin.assetPath), name + ".dll", StringComparison.OrdinalIgnoreCase))
                 .ToArray();
@@ -90,16 +146,19 @@ namespace Modu.Installer
                 if (assembly.Name != name)
                     Conflicts.Add($"{plugin.assetPath} 的程序集名称与文件名不一致。");
                 else
-                    Reuse(name, assembly.Version, baseline, plugin.assetPath);
+                    Reuse(entry, assembly.Version, plugin.assetPath);
                 return;
             }
 
             if (source && !binary)
             {
                 if (package == null)
-                    Details.Add($"{name}（复用项目程序集，版本未知）");
+                {
+                    entry.Version = "未知";
+                    entry.Location = "项目程序集";
+                }
                 else if (Version.TryParse(package.version.Split('-')[0], out var version))
-                    Reuse(name, version, baseline, package.name);
+                    Reuse(entry, version, package.name);
                 else
                     Conflicts.Add($"{name} 版本 {package.version} 无法识别，请检查。");
                 return;
@@ -111,9 +170,6 @@ namespace Modu.Installer
                 Conflicts.Add($"已发现 {name}，但缺少可用的 {name}{(binary ? ".dll" : ".asmdef")}。请先检查现有集成。");
                 return;
             }
-
-            Missing.Add(id);
-            Details.Add($"{name}  {baseline}（待安装）");
         }
 
         // Any Platform 使用排除列表，单独平台的勾选状态此时不代表实际可用性。
@@ -125,13 +181,14 @@ namespace Modu.Installer
                 : plugin.GetCompatibleWithEditor() && plugin.GetCompatibleWithPlatform(target);
         }
 
-        private void Reuse(string name, Version version, string baseline, string location)
+        private void Reuse(PackageEntry entry, Version version, string location)
         {
-            var expected = new Version(baseline);
+            var expected = new Version(entry.Version);
             if (version.Major != expected.Major || version < expected)
-                Conflicts.Add($"{name} {version} 超出自动复用范围，验证基准为 {baseline}。请手动确认版本。");
+                Conflicts.Add($"{entry.Name} {version} 超出自动复用范围，验证基准为 {expected}。请手动确认版本。");
             else
-                Details.Add($"{name}  {version}（复用 {location}）");
+                entry.Location = location;
+            entry.Version = version.Build < 0 ? version.ToString() : version.ToString(3);
         }
     }
 }

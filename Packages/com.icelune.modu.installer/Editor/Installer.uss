@@ -1,0 +1,83 @@
+.modu {
+    --bg: #1e2127;
+    --panel: #282c33;
+    --edge: #353b45;
+    --ink: #eff3fa;
+    --muted: #a4afbf;
+    --accent: #91bbff;
+    --green: #75d9b1;
+    --hover: #303844;
+    --active: #253954;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+}
+.modu.light {
+    --bg: #eef1f6;
+    --panel: #ffffff;
+    --edge: #d9dee7;
+    --ink: #172339;
+    --muted: #53627c;
+    --accent: #215cc6;
+    --green: #0b7753;
+    --hover: #e7effd;
+    --active: #dae8ff;
+}
+.modu Label { color: var(--ink); margin: 0; padding: 0; }
+.modu .line { flex-direction: row; align-items: center; flex-shrink: 0; }
+.modu .grow { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.modu .header { padding: 16px 18px 9px 18px; }
+.modu .logo {
+    background-color: #3774e6;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+.modu .title { font-size: 21px; margin-left: 10px; -unity-font-style: bold; }
+.modu .subtitle { margin-left: 10px; color: var(--muted); }
+.modu Button {
+    height: 27px;
+    padding: 0 11px;
+    border-width: 0;
+    border-radius: 5px;
+    background-color: var(--edge);
+    color: var(--ink);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+.modu Button:hover { background-color: var(--active); color: var(--accent); }
+.modu Button:active { opacity: 0.72; }
+.modu Button:disabled { opacity: 0.45; }
+.modu .tools { padding: 4px 18px 10px 18px; }
+.modu .tools Toggle { margin: 0 12px; flex-direction: row-reverse; }
+.modu .tools Toggle Label { min-width: 0; width: auto; margin-left: 5px; }
+.modu .tools ToolbarSearchField { width: auto; margin: 0; height: 23px; }
+.modu ToolbarSearchField Button { height: 15px; width: 15px; padding: 0; background-color: rgba(0,0,0,0); }
+.modu ScrollView { flex-grow: 1; }
+.modu .list { padding: 0 18px 10px 18px; }
+.modu .heading { height: 35px; }
+.modu .heading .muted { margin-left: 10px; }
+.modu .bold { -unity-font-style: bold; }
+.modu .muted { color: var(--muted); font-size: 11px; }
+.modu .link { color: var(--accent); background-color: rgba(0,0,0,0); }
+.modu .panel { border-radius: 8px; overflow: hidden; background-color: var(--panel); margin-bottom: 7px; }
+.modu .entry { height: 46px; padding: 0 12px; border-bottom-width: 1px; border-bottom-color: var(--edge); }
+.modu .entry:hover { background-color: var(--hover); }
+.modu .entry.selected { background-color: var(--active); }
+.modu .entry Toggle { width: 20px; margin: 0 10px 0 0; }
+.modu .dot { width: 7px; height: 7px; margin: 0 17px 0 6px; border-radius: 4px; }
+.modu .ok { background-color: var(--green); }
+.modu .warn { background-color: #e6a24a; }
+.modu .words Label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modu .version { color: var(--muted); width: 82px; -unity-text-align: middle-right; margin-right: 18px; }
+.modu .single, .modu .installed { width: 76px; margin: 0; -unity-text-align: middle-center; }
+.modu .single { color: var(--accent); }
+.modu .installed { font-size: 12px; color: var(--green); }
+.modu .notice { color: var(--muted); padding: 7px 18px; white-space: normal; max-height: 80px; overflow: hidden; }
+.modu .footer { padding: 10px 16px; border-top-width: 1px; border-top-color: var(--edge); }
+.modu .primary { background-color: #3067cf; color: white; height: 32px; margin-left: 8px; width: 135px; }
+.modu .primary:hover { background-color: #4079e7; color: white; }
