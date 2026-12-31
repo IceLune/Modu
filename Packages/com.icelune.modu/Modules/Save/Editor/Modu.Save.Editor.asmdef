@@ -1,0 +1,5 @@
+{
+    "name": "Modu.Save.Editor",
+    "references": ["Modu.Save", "UniTask"],
+    "includePlatforms": ["Editor"]
+}

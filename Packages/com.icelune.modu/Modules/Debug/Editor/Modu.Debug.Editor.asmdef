@@ -1,0 +1,5 @@
+{
+    "name": "Modu.Debug.Editor",
+    "references": ["Modu.Debug", "VContainer"],
+    "includePlatforms": ["Editor"]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Modu.UI.Editor",
+  "references": ["Modu.UI", "UnityEngine.UI", "UniTask"],
+  "includePlatforms": ["Editor"]
+}

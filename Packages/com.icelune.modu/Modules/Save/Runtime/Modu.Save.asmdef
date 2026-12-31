@@ -1,0 +1,6 @@
+{
+    "name": "Modu.Save",
+    "references": ["UniTask"],
+    "overrideReferences": true,
+    "precompiledReferences": ["Google.Protobuf.dll"]
+}

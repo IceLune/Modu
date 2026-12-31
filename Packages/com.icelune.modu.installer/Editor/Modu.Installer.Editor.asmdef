@@ -1,0 +1,7 @@
+{
+    "name": "Modu.Installer.Editor",
+    "rootNamespace": "Modu.Installer",
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false,
+    "overrideReferences": true
+}

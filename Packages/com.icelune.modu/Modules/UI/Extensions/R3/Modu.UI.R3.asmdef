@@ -1,0 +1,9 @@
+{
+    "name": "Modu.UI.R3",
+    "rootNamespace": "Modu.UI",
+    "references": ["Modu.UI"],
+    "defineConstraints": ["MODU_R3"],
+    "versionDefines": [
+        { "name": "com.cysharp.r3", "expression": "", "define": "MODU_R3" }
+    ]
+}

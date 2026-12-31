@@ -1,0 +1,4 @@
+{
+    "name": "Modu.Debug",
+    "references": ["VContainer", "UniTask", "UnityEngine.UI", "Unity.TextMeshPro"]
+}

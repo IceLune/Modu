@@ -1,0 +1,1 @@
+{"name":"Modu.Audio.Editor","references":["Modu.Audio","UniTask"],"includePlatforms":["Editor"]}

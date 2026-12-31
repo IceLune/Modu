@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package modu.save.demo;
+option csharp_namespace = "Modu.Save.Demo";
+
+message VoyageData {
+  int32 level = 1;
+  int64 credits = 2;
+  repeated string cargo = 3;
+}

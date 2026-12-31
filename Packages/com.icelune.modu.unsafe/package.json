@@ -1,0 +1,13 @@
+{
+  "name": "com.icelune.modu.unsafe",
+  "displayName": "Modu Dependencies - Unsafe",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "license": "MIT",
+  "description": "System.Runtime.CompilerServices.Unsafe 6.0.0 runtime for Unity.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IceLune/Modu.git",
+    "directory": "Packages/com.icelune.modu.unsafe"
+  }
+}

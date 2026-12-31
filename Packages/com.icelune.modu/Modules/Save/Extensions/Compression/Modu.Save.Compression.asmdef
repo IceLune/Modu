@@ -1,0 +1,4 @@
+{
+    "name": "Modu.Save.Compression",
+    "references": ["Modu.Save"]
+}

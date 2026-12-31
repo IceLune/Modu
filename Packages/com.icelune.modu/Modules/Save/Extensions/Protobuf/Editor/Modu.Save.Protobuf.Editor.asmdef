@@ -1,0 +1,7 @@
+{
+    "name": "Modu.Save.Protobuf.Editor",
+    "references": ["Modu.Save"],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["Google.Protobuf.dll"]
+}

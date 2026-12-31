@@ -1,0 +1,6 @@
+{
+    "name": "Modu.Scene.YooAsset",
+    "references": ["Modu.Scene", "UniTask", "YooAsset"],
+    "defineConstraints": ["MODU_YOOASSET"],
+    "versionDefines": [{"name":"com.tuyoogame.yooasset","expression":"","define":"MODU_YOOASSET"}]
+}

@@ -1,0 +1,6 @@
+{
+    "name": "Game.Audio",
+    "references": ["Modu.Audio", "Modu.Save", "UniTask"],
+    "overrideReferences": true,
+    "precompiledReferences": ["Google.Protobuf.dll"]
+}

@@ -1,0 +1,5 @@
+{
+    "name": "Modu.Scene",
+    "rootNamespace": "Modu.Scenes",
+    "references": ["UniTask"]
+}

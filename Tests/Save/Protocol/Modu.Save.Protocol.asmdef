@@ -1,0 +1,5 @@
+{
+    "name": "Modu.Save.Protocol",
+    "overrideReferences": true,
+    "precompiledReferences": ["Google.Protobuf.dll"]
+}

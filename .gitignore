@@ -1,0 +1,36 @@
+# Unity 生成的缓存、构建产物和本机设置
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/Build/
+/Builds/
+/Bundles/
+/MemoryCaptures/
+/Recordings/
+
+# Unity 生成的解决方案。Generators 中的项目文件需要提交。
+/*.csproj
+/*.sln
+/*.slnx
+/Generators/*/bin/
+/Generators/*/obj/
+# 本地配置工具，框架及测试均不依赖它
+/Tools/Luban/
+
+# 编辑器与操作系统
+.vs/
+.idea/
+/.zed/
+/.wu/
+*.DotSettings.user
+*.user
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地签名文件
+*.keystore
+*.jks
+*.pfx

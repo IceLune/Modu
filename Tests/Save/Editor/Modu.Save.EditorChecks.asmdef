@@ -1,0 +1,10 @@
+{
+    "name": "Modu.Save.EditorChecks",
+    "references": [
+        "Modu.Save", "Modu.Save.Editor", "Modu.Save.Protobuf.Editor",
+        "Modu.Save.Protocol", "UniTask"
+    ],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["Google.Protobuf.dll"]
+}

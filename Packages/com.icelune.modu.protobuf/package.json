@@ -1,0 +1,13 @@
+{
+  "name": "com.icelune.modu.protobuf",
+  "displayName": "Modu Dependencies - Google.Protobuf",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "license": "BSD-3-Clause",
+  "description": "Google.Protobuf 3.37.1 runtime for Unity. Requires System.Runtime.CompilerServices.Unsafe.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IceLune/Modu.git",
+    "directory": "Packages/com.icelune.modu.protobuf"
+  }
+}

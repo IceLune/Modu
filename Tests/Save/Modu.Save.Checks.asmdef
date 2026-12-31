@@ -1,0 +1,9 @@
+{
+    "name": "Modu.Save.Checks",
+    "references": [
+        "Modu.Save", "Modu.Save.Protocol",
+        "Modu.Save.Compression", "Modu.Save.Encryption", "UniTask"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": ["Google.Protobuf.dll"]
+}

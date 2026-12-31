@@ -1,0 +1,4 @@
+{
+    "name": "Modu.Save.Encryption",
+    "references": ["Modu.Save"]
+}

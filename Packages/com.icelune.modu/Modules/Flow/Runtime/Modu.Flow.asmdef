@@ -1,0 +1,9 @@
+{
+  "name": "Modu.Flow",
+  "rootNamespace": "Modu.Flow",
+  "references": [
+    "UniTask",
+    "VContainer"
+  ],
+  "noEngineReferences": true
+}

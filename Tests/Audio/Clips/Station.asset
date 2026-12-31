@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5522d3c1e218011498b86c7a93535bf8, type: 3}
+  m_Name: Station
+  m_EditorClassIdentifier: 
+  _entries:
+  - _key: 3f5344bf4ac94d36bd7484a92918c61c
+    Id: "\u542F\u822A"
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: df424f58a6446c1468d079f15d37c019, type: 3}
+    Addresses: []
+    Order: 0
+    Output: {fileID: 0}
+    Volume: 1
+    Loop: 1
+    Priority: 16
+    Limit: 0
+    Cooldown: 0
+    Fade: 1
+    StartTime: 0
+    EndTime: 0
+    FadeOut: 0
+  - _key: 561da415bc234484b9324355508e3ce0
+    Id: "\u591C\u822A"
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: 1782b92f9b2b19345ad8eaaeeabb9fc7, type: 3}
+    Addresses: []
+    Order: 0
+    Output: {fileID: 0}
+    Volume: 1
+    Loop: 1
+    Priority: 16
+    Limit: 0
+    Cooldown: 0
+    Fade: 1
+    StartTime: 0
+    EndTime: 0
+    FadeOut: 0
+  - _key: 39916c529ef747d5a47f8db3f13e2998
+    Id: "\u58F0\u5450"
+    Bus: 0
+    Clips:
+    - {fileID: 8300000, guid: e288f98fcf9ae274abbf5c24701dfc8a, type: 3}
+    Addresses: []
+    Order: 0
+    Output: {fileID: 0}
+    Volume: 1
+    Loop: 0
+    Priority: 128
+    Limit: 2
+    Cooldown: 0.2
+    Fade: 0
+    StartTime: 0
+    EndTime: 0
+    FadeOut: 0
+  - _key: e79101bd41a545a3a920549601de3c37
+    Id: "\u63D0\u793A"
+    Bus: 0
+    Clips:
+    - {fileID: 8300000, guid: 8c08bd7fe14594848bab993bc6a922f9, type: 3}
+    - {fileID: 8300000, guid: 5bd56238472856542ab13495d43d799c, type: 3}
+    Addresses: []
+    Order: 0
+    Output: {fileID: 0}
+    Volume: 1
+    Loop: 0
+    Priority: 128
+    Limit: 3
+    Cooldown: 0
+    Fade: 0
+    StartTime: 0
+    EndTime: 0.25995463
+    FadeOut: 0
+  - _key: 7d98637093eb4b479e627fc056a87fb0
+    Id: "\u901A\u8BAF"
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 24c5cce92b843e44e9cc068ea2319783, type: 3}
+    Addresses: []
+    Order: 0
+    Output: {fileID: 0}
+    Volume: 1
+    Loop: 0
+    Priority: 128
+    Limit: 1
+    Cooldown: 0
+    Fade: 0
+    StartTime: 0
+    EndTime: 0
+    FadeOut: 0

@@ -1,0 +1,25 @@
+{
+  "name": "jp.hadashikick.vcontainer",
+  "displayName": "VContainer",
+  "author": "hadashiA",
+  "version": "1.20.0",
+  "unity": "2018.4",
+  "description": "The extra fast DI (Dependency Injection) for Unity",
+  "keywords": [
+    "DI",
+    "Dependency Injection",
+    "DI Container"
+  ],
+  "license": "MIT",
+  "documentationUrl": "https://vcontainer.hadashikick.jp/",
+  "changelogUrl": "https://github.com/hadashiA/VContainer/releases",
+  "licensesUrl": "https://github.com/hadashiA/VContainer/blob/master/LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hadashiA/VContainer",
+    "revision": "71932d27fe56dc16dafa4b1edcde7e9dcace7955"
+  },
+  "publishConfig": {
+    "registry": "https://package.openupm.com"
+  }
+}

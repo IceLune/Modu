@@ -1,0 +1,7 @@
+{
+    "name": "Game.Save.Examples",
+    "references": ["Modu.Save", "UniTask"],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["Google.Protobuf.dll"]
+}

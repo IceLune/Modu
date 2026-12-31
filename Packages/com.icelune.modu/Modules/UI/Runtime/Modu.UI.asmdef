@@ -1,0 +1,8 @@
+{
+  "name": "Modu.UI",
+  "rootNamespace": "Modu.UI",
+  "references": ["UniTask", "UnityEngine.UI", "YooAsset"],
+  "versionDefines": [
+    { "name": "com.tuyoogame.yooasset", "expression": "", "define": "MODU_YOOASSET" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "com.icelune.modu",
+  "displayName": "Modu",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "license": "MIT",
+  "author": { "name": "IceLune" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IceLune/Modu.git",
+    "directory": "Packages/com.icelune.modu"
+  },
+  "description": "Modular Unity framework for audio, flow, scenes, UI, saves and debugging.",
+  "dependencies": {
+    "com.unity.ugui": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.textmeshpro": "3.0.9"
+  }
+}

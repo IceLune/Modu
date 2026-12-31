@@ -1,0 +1,13 @@
+{
+  "name": "com.icelune.modu.installer",
+  "displayName": "Modu Installer",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "license": "MIT",
+  "description": "Check and install missing Modu dependencies in the Unity Editor.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IceLune/Modu.git",
+    "directory": "Packages/com.icelune.modu.installer"
+  }
+}
